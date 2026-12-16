@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#184638"><title>Rumbo a Perú · Ahorro familiar</title>
+<link rel="stylesheet" href="tailwind.css"><link rel="stylesheet" href="styles.css?v=4">
+</head>
+<body>
+<div class="app flex min-h-screen">
+<aside class="sidebar">
+  <a class="brand" href="#inicio"><div class="brand-icon">✦</div><div><strong>rumbo.</strong><small>PERÚ · AHORRO FAMILIAR</small></div></a>
+  <nav aria-label="Navegación principal">
+    <button class="nav active" data-page="inicio"><span class="ico" data-icon="grid"></span> Resumen</button>
+    <button class="nav" data-page="aportes"><span class="ico" data-icon="ledger"></span> Aportes</button>
+    <button class="nav" data-page="familia"><span class="ico" data-icon="users"></span> Familiares</button>
+    <button class="nav" data-page="datos"><span class="ico" data-icon="download"></span> Datos y respaldo</button>
+  </nav>
+  <div class="sidebar-bottom"><div class="trip"><span class="trip-emblem">✳</span><div><strong>Destino: Perú</strong><small>Un viaje en familia</small></div></div><p>Datos compartidos en el servidor.</p></div>
+</aside>
+<main class="main flex-1 min-w-0">
+<header class="topbar flex items-center justify-between"><div class="crumb"><span>Rumbo a Perú</span><b id="crumb">Resumen</b></div><button class="primary" id="globalAdd" disabled><span data-icon="plus"></span> Registrar aporte</button></header>
+<div class="sync-bar" id="syncBar" data-status="saving"><span id="syncText" role="status" aria-live="polite">Conectando al servidor…</span><div class="sync-actions"><button class="link-button" id="retrySync" type="button">Actualizar</button><button class="link-button" id="logout" type="button" hidden>Cerrar sesión</button></div></div>
+<section id="loginPanel" class="login-panel" hidden><form id="loginForm" class="panel"><h1>Acceso familiar</h1><p>Entra con la contraseña compartida para consultar y registrar los ahorros.</p><div class="field"><label for="loginPassword">Contraseña</label><input type="password" id="loginPassword" required autocomplete="current-password"></div><p id="loginError" class="error" role="alert"></p><button type="submit" class="primary" id="loginSubmit">Entrar</button></form></section>
+<div class="content" id="mainContent" hidden inert>
+<div class="notice migration" id="migrationNotice" hidden><strong>Encontramos datos de la versión anterior en este navegador.</strong><p>Recupéralos una sola vez en el servidor compartido para acceder a ellos desde todos tus dispositivos.</p><button class="primary" id="migrateLegacy">Recuperar datos anteriores</button></div>
+
+<section id="inicio" class="page">
+<div class="hero"><div class="hero-content"><span class="hero-tag">🇵🇪 &nbsp; NUESTRO VIAJE</span><h1>El camino a Perú<br>empieza aquí.</h1><p>Un aporte a la vez, un recuerdo para toda la vida.</p><button class="hero-button" id="heroAdd"><span data-icon="plus"></span> Registrar aporte</button></div><div class="hero-credit">Ilustración de Machu Picchu · Perú</div></div>
+<div id="demoBanner" class="demo-banner" hidden><span>Estás viendo datos ficticios de ejemplo.</span><button id="clearDemo" class="secondary">Empezar desde cero</button></div>
+<div class="section-head"><div><h2>Resumen de ahorros</h2><p>Todo lo que han reunido hasta hoy.</p></div><button id="exportTop" class="secondary"><span data-icon="download"></span> Exportar Excel</button></div>
+<div class="metrics grid grid-cols-1 md:grid-cols-3 gap-4">
+<article class="metric main-metric"><div class="metric-label"><span class="metric-icon green" data-icon="wallet"></span> Total acumulado</div><div class="metric-value" id="total">RD$ 0.00</div><span class="muted">Ahorro de todos los familiares</span></article>
+<article class="metric"><div class="metric-label"><span class="metric-icon orange" data-icon="users"></span> Familiares</div><div class="metric-value" id="peopleCount">0</div><span class="muted">Personas en el viaje</span></article>
+<article class="metric"><div class="metric-label"><span class="metric-icon plum" data-icon="ledger"></span> Aportes registrados</div><div class="metric-value" id="contributionCount">0</div><span class="muted" id="lastContribution">Sin aportes todavía</span></article>
+</div>
+<div class="visuals"><article class="panel distribution"><div class="panel-head"><div><h3>Ahorro por familiar</h3><p>Distribución del total acumulado</p></div><button class="icon-btn" id="addPersonDash" title="Agregar familiar" aria-label="Agregar familiar"><span data-icon="plus"></span></button></div><div class="distribution-body"><div class="donut" id="donut"><div><span>Total ahorrado</span><strong id="donutTotal">RD$ 0</strong></div></div><div id="breakdown" class="breakdown"></div></div></article>
+<article class="panel recent"><div class="panel-head"><div><h3>Últimos aportes</h3><p>Actividad más reciente</p></div><button class="link-button" data-go="aportes">Ver todos</button></div><div id="recentList"></div></article></div>
+<div id="welcome" class="welcome"><div><strong>Comienza tu registro familiar</strong><p>Agrega a tus familiares o explora cómo funciona con datos de ejemplo.</p></div><div class="actions"><button class="secondary" id="loadDemo">Ver ejemplo</button><button class="primary" id="firstPerson"><span data-icon="plus"></span> Agregar familiar</button></div></div>
+</section>
+<section id="aportes" class="page" hidden><div class="page-title"><div><h1>Aportes</h1><p>Historial de todos los aportes del viaje.</p></div><button class="primary" id="addFromHistory"><span data-icon="plus"></span> Registrar aporte</button></div><article class="panel"><div class="filters"><div class="field"><label for="filterPerson">Familiar</label><select id="filterPerson"><option value="">Todos</option></select></div><div class="field"><label for="filterFrom">Desde</label><input type="date" id="filterFrom"></div><div class="field"><label for="filterTo">Hasta</label><input type="date" id="filterTo"></div><button class="secondary" id="clearFilters">Limpiar</button></div><div class="history-summary"><span id="historyCount">0 aportes</span><strong id="historyTotal">RD$ 0.00</strong></div><div class="table-wrap"><table><thead><tr><th>Familiar</th><th>Fecha</th><th>Monto</th><th>Acciones</th></tr></thead><tbody id="historyRows"></tbody></table></div></article></section>
+<section id="familia" class="page" hidden><div class="page-title"><div><h1>Familiares</h1><p>Administra las personas y sus ahorros acumulados.</p></div><button class="primary" id="addPerson"><span data-icon="plus"></span> Agregar familiar</button></div><div id="personCards" class="people-grid"></div></section>
+<section id="datos" class="page" hidden><div class="page-title"><div><h1>Datos y respaldo</h1><p>Consulta el almacenamiento compartido y exporta copias opcionales.</p></div></div><div class="data-grid"><article class="panel data-card"><div class="metric-icon green" data-icon="download"></div><h3>Exportar a Excel</h3><p>Descarga un libro .xlsx con el resumen por familiar y el historial completo de aportes.</p><button class="primary" id="exportExcel"><span data-icon="download"></span> Descargar Excel</button></article><article class="panel data-card"><div class="metric-icon orange" data-icon="ledger"></div><h3>Respaldo JSON</h3><p>Descarga una copia opcional de seguridad. No es necesaria para acceder desde otro dispositivo.</p><button class="secondary" id="exportJson"><span data-icon="download"></span> Descargar JSON</button></article><article class="panel data-card"><div class="metric-icon plum" data-icon="upload"></div><h3>Restaurar respaldo</h3><p>Importa un respaldo de Rumbo a Perú. Sustituirá los datos compartidos de todos los dispositivos tras tu confirmación.</p><button class="secondary" id="importJson"><span data-icon="upload"></span> Importar JSON</button><input type="file" id="fileInput" accept=".json,application/json" hidden></article></div><div class="notice migration" id="migrationWarning" hidden><strong>Hay datos anteriores en este navegador.</strong><p>El servidor ya contiene registros o ha sido utilizado. No se reemplazarán automáticamente. Puedes conservar una copia de los datos anteriores para revisarlos.</p><button id="exportLegacy" class="secondary">Descargar datos anteriores</button></div><div class="notice"><strong>Almacenamiento compartido</strong><p>Los aportes y familiares se guardan automáticamente en el servidor. Abre esta misma dirección en tus dispositivos para consultar los registros actualizados. El JSON es una copia opcional.</p></div></section>
+<footer>Rumbo a Perú <span>·</span> Hecho para compartir el camino.</footer>
+</div></main></div>
+<dialog id="modal" aria-labelledby="modalTitle" aria-describedby="modalSubtitle"><div class="modal-head"><div><h2 id="modalTitle"></h2><p id="modalSubtitle"></p></div><button type="button" aria-label="Cerrar" class="icon-btn" id="closeModal">✕</button></div><form id="modalForm"><div id="modalFields"></div><p id="formError" class="error" role="alert"></p><div class="modal-actions"><button type="button" class="secondary" id="cancelModal">Cancelar</button><button class="primary" type="submit" id="submitModal">Guardar</button></div></form></dialog>
+<div id="toast" role="status" class="toast" hidden></div>
+<script src="app.js?v=4"></script>
+</body></html>

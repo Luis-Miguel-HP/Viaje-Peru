@@ -1,0 +1,15 @@
+{
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  },
+  "dependencies": {
+    "@netlify/blobs": "11.1.13"
+  },
+  "name": "rumbo-a-peru",
+  "version": "1.2.0",
+  "private": true,
+  "scripts": {
+    "build": "node --check dist/app.js && node --check netlify/functions/state.mjs",
+    "test": "node --test tests/*.test.mjs"
+  }
+}
